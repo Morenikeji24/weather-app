@@ -1,0 +1,224 @@
+:root {
+  --glass: rgba(255, 255, 255, 0.15);
+  --glass-border: rgba(255, 255, 255, 0.2);
+  --text: #ffffff;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  min-height: 100vh;
+
+  display: flex;
+  justify-content: center;
+
+  padding: 2rem;
+
+  color: var(--text);
+
+  font-family:
+    Inter,
+    system-ui,
+    sans-serif;
+
+  background:
+    linear-gradient(
+      135deg,
+      #4facfe,
+      #00f2fe
+    );
+
+  background-attachment: fixed;
+}
+
+.app {
+  width: min(100%, 900px);
+
+  display: flex;
+  flex-direction: column;
+
+  gap: 1.5rem;
+}
+
+.hero {
+  text-align: center;
+
+  padding-top: 1rem;
+}
+
+#city-name {
+  font-size: 3rem;
+  font-weight: 600;
+}
+
+.date-time {
+  opacity: 0.9;
+
+  margin-top: 0.5rem;
+}
+
+.weather-icon {
+  font-size: 7rem;
+
+  margin-top: 1rem;
+}
+
+#temperature {
+  font-size: clamp(5rem, 15vw, 8rem);
+
+  line-height: 1;
+
+  font-weight: 300;
+}
+
+#weather-condition {
+  font-size: 1.3rem;
+
+  margin-top: 0.5rem;
+}
+
+.high-low {
+  margin-top: 0.75rem;
+
+  opacity: 0.9;
+}
+
+.weather-card {
+  background: var(--glass);
+
+  border: 1px solid var(--glass-border);
+
+  backdrop-filter: blur(20px);
+
+  -webkit-backdrop-filter: blur(20px);
+
+  border-radius: 24px;
+
+  padding: 1.5rem;
+}
+
+.card-header {
+  font-size: 0.8rem;
+
+  letter-spacing: 0.15rem;
+
+  opacity: 0.8;
+
+  margin-bottom: 1rem;
+}
+
+.metrics {
+  display: grid;
+
+  grid-template-columns:
+    repeat(
+      auto-fit,
+      minmax(120px, 1fr)
+    );
+
+  gap: 1rem;
+}
+
+.metric {
+  display: flex;
+
+  flex-direction: column;
+
+  gap: 0.4rem;
+}
+
+.metric-label {
+  font-size: 0.9rem;
+
+  opacity: 0.8;
+}
+
+.metric-value {
+  font-size: 1.4rem;
+
+  font-weight: 600;
+}
+
+.hourly-container {
+  display: flex;
+
+  gap: 1rem;
+
+  overflow-x: auto;
+
+  padding-bottom: 0.5rem;
+}
+
+.hourly-container::-webkit-scrollbar {
+  height: 6px;
+}
+
+.hour-card {
+  min-width: 80px;
+
+  text-align: center;
+
+  flex-shrink: 0;
+}
+
+.hour-card span {
+  display: block;
+
+  font-size: 2rem;
+
+  margin: 0.5rem 0;
+}
+
+.forecast-list {
+  display: flex;
+
+  flex-direction: column;
+
+  gap: 0.75rem;
+}
+
+.forecast-row {
+  display: flex;
+
+  justify-content: space-between;
+
+  align-items: center;
+
+  padding: 0.75rem 0;
+}
+
+.forecast-row:not(:last-child) {
+  border-bottom:
+    1px solid
+    rgba(255, 255, 255, 0.15);
+}
+
+.weather-card,
+.hour-card,
+.forecast-row {
+  transition:
+    transform 0.25s ease,
+    background 0.25s ease;
+}
+
+.weather-card:hover {
+  transform: translateY(-3px);
+}
+
+@media (max-width: 600px) {
+  body {
+    padding: 1rem;
+  }
+
+  #city-name {
+    font-size: 2rem;
+  }
+
+  .weather-icon {
+    font-size: 5rem;
+  }
+}
