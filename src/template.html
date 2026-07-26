@@ -1,141 +1,47 @@
-<!doctype html>
-<html lang="en">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Weather App</title>
-  </head>
-  <body>
-    <main class="app">
-      <section class="hero">
-        <h1 id="city-name">Lagos</h1>
+<body>
+  <main class="app">
+    <form id="search-form" class="search-bar">
+      <input
+        id="city-input"
+        type="text"
+        placeholder="Search city..."
+        required
+      />
+      <button type="submit">Search</button>
+    </form>
 
-        <p class="date-time">Sunday, July 26 · 2:45 PM</p>
+    <section class="current-weather">
+      <h1 id="city-name">Search a city</h1>
 
-        <div class="weather-icon">☀️</div>
+      <p id="current-date">Sunday, July 26</p>
 
-        <h2 id="temperature">29°</h2>
+      <div id="weather-icon" class="weather-icon">☀️</div>
 
-        <p id="weather-condition">Mostly Sunny</p>
+      <h2 id="current-temp">--°</h2>
 
-        <p class="high-low">H: 31° L: 24°</p>
-      </section>
+      <p id="weather-condition">--</p>
 
-      <section class="weather-card metrics">
-        <div class="metric">
-          <span class="metric-label"> Humidity </span>
+      <p id="high-low">H: --° L: --°</p>
+    </section>
 
-          <span class="metric-value"> 82% </span>
-        </div>
+    <section class="weather-details glass-card">
+      <div class="detail">
+        <span>Humidity</span>
+        <h3 id="humidity">--%</h3>
+      </div>
 
-        <div class="metric">
-          <span class="metric-label"> Wind </span>
+      <div class="detail">
+        <span>Wind</span>
+        <h3 id="wind-speed">-- km/h</h3>
+      </div>
+    </section>
 
-          <span class="metric-value"> 11 km/h </span>
-        </div>
+    <section class="glass-card">
+      <h3>7-Day Forecast</h3>
 
-        <div class="metric">
-          <span class="metric-label"> Feels Like </span>
-
-          <span class="metric-value"> 31° </span>
-        </div>
-
-        <div class="metric">
-          <span class="metric-label"> UV Index </span>
-
-          <span class="metric-value"> 6 </span>
-        </div>
-      </section>
-
-      <section class="weather-card">
-        <div class="card-header">HOURLY FORECAST</div>
-
-        <div class="hourly-container">
-          <div class="hour-card">
-            <p>Now</p>
-            <span>☀️</span>
-            <p>29°</p>
-          </div>
-
-          <div class="hour-card">
-            <p>3 PM</p>
-            <span>☀️</span>
-            <p>29°</p>
-          </div>
-
-          <div class="hour-card">
-            <p>4 PM</p>
-            <span>🌤️</span>
-            <p>28°</p>
-          </div>
-
-          <div class="hour-card">
-            <p>5 PM</p>
-            <span>⛅</span>
-            <p>28°</p>
-          </div>
-
-          <div class="hour-card">
-            <p>6 PM</p>
-            <span>⛅</span>
-            <p>27°</p>
-          </div>
-
-          <div class="hour-card">
-            <p>7 PM</p>
-            <span>🌙</span>
-            <p>26°</p>
-          </div>
-        </div>
-      </section>
-
-      <section class="weather-card">
-        <div class="card-header">7-DAY FORECAST</div>
-
-        <div class="forecast-list">
-          <div class="forecast-row">
-            <span>Mon</span>
-            <span>☀️</span>
-            <span>30° / 24°</span>
-          </div>
-
-          <div class="forecast-row">
-            <span>Tue</span>
-            <span>🌧️</span>
-            <span>28° / 22°</span>
-          </div>
-
-          <div class="forecast-row">
-            <span>Wed</span>
-            <span>⛅</span>
-            <span>29° / 23°</span>
-          </div>
-
-          <div class="forecast-row">
-            <span>Thu</span>
-            <span>☀️</span>
-            <span>31° / 24°</span>
-          </div>
-
-          <div class="forecast-row">
-            <span>Fri</span>
-            <span>🌤️</span>
-            <span>30° / 24°</span>
-          </div>
-
-          <div class="forecast-row">
-            <span>Sat</span>
-            <span>⛅</span>
-            <span>29° / 23°</span>
-          </div>
-
-          <div class="forecast-row">
-            <span>Sun</span>
-            <span>🌦️</span>
-            <span>28° / 22°</span>
-          </div>
-        </div>
-      </section>
-    </main>
-  </body>
-</html>
+      <div id="forecast-container">
+        <!-- JS injects forecast rows here -->
+      </div>
+    </section>
+  </main>
+</body>

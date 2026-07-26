@@ -1,7 +1,7 @@
 :root {
   --glass: rgba(255, 255, 255, 0.15);
-  --glass-border: rgba(255, 255, 255, 0.2);
-  --text: #ffffff;
+  --border: rgba(255, 255, 255, 0.2);
+  --text: white;
 }
 
 * {
@@ -13,17 +13,12 @@
 body {
   min-height: 100vh;
 
-  display: flex;
-  justify-content: center;
-
-  padding: 2rem;
-
-  color: var(--text);
-
   font-family:
     Inter,
     system-ui,
     sans-serif;
+
+  color: var(--text);
 
   background:
     linear-gradient(
@@ -32,11 +27,14 @@ body {
       #00f2fe
     );
 
-  background-attachment: fixed;
+  display: flex;
+  justify-content: center;
+
+  padding: 2rem;
 }
 
 .app {
-  width: min(100%, 900px);
+  width: min(100%, 800px);
 
   display: flex;
   flex-direction: column;
@@ -44,151 +42,138 @@ body {
   gap: 1.5rem;
 }
 
-.hero {
-  text-align: center;
+.search-bar {
+  display: flex;
+  gap: 1rem;
+}
 
-  padding-top: 1rem;
+.search-bar input {
+  flex: 1;
+
+  padding: 1rem;
+
+  border: none;
+  border-radius: 999px;
+
+  background: rgba(255, 255, 255, 0.2);
+
+  color: white;
+
+  backdrop-filter: blur(10px);
+}
+
+.search-bar input::placeholder {
+  color: rgba(255, 255, 255, 0.7);
+}
+
+.search-bar button {
+  border: none;
+
+  padding: 1rem 1.5rem;
+
+  border-radius: 999px;
+
+  cursor: pointer;
+
+  font-weight: bold;
+}
+
+.current-weather {
+  text-align: center;
 }
 
 #city-name {
   font-size: 3rem;
-  font-weight: 600;
 }
 
-.date-time {
-  opacity: 0.9;
-
+#current-date {
   margin-top: 0.5rem;
+
+  opacity: 0.8;
 }
 
 .weather-icon {
-  font-size: 7rem;
+  font-size: 6rem;
 
-  margin-top: 1rem;
+  margin: 1rem 0;
 }
 
-#temperature {
-  font-size: clamp(5rem, 15vw, 8rem);
-
-  line-height: 1;
+#current-temp {
+  font-size: clamp(
+    5rem,
+    12vw,
+    8rem
+  );
 
   font-weight: 300;
+
+  line-height: 1;
 }
 
 #weather-condition {
-  font-size: 1.3rem;
+  font-size: 1.4rem;
 
   margin-top: 0.5rem;
 }
 
-.high-low {
-  margin-top: 0.75rem;
+#high-low {
+  margin-top: 0.5rem;
 
-  opacity: 0.9;
+  opacity: 0.85;
 }
 
-.weather-card {
+.glass-card {
   background: var(--glass);
 
-  border: 1px solid var(--glass-border);
-
-  backdrop-filter: blur(20px);
-
-  -webkit-backdrop-filter: blur(20px);
+  border: 1px solid var(--border);
 
   border-radius: 24px;
+
+  backdrop-filter: blur(20px);
 
   padding: 1.5rem;
 }
 
-.card-header {
-  font-size: 0.8rem;
-
-  letter-spacing: 0.15rem;
-
-  opacity: 0.8;
-
-  margin-bottom: 1rem;
-}
-
-.metrics {
+.weather-details {
   display: grid;
 
   grid-template-columns:
     repeat(
       auto-fit,
-      minmax(120px, 1fr)
+      minmax(180px, 1fr)
     );
 
   gap: 1rem;
 }
 
-.metric {
-  display: flex;
-
-  flex-direction: column;
-
-  gap: 0.4rem;
+.detail {
+  text-align: center;
 }
 
-.metric-label {
-  font-size: 0.9rem;
-
+.detail span {
   opacity: 0.8;
 }
 
-.metric-value {
-  font-size: 1.4rem;
+.detail h3 {
+  margin-top: 0.5rem;
 
-  font-weight: 600;
+  font-size: 1.75rem;
 }
 
-.hourly-container {
+#forecast-container {
+  margin-top: 1rem;
+
   display: flex;
-
-  gap: 1rem;
-
-  overflow-x: auto;
-
-  padding-bottom: 0.5rem;
-}
-
-.hourly-container::-webkit-scrollbar {
-  height: 6px;
-}
-
-.hour-card {
-  min-width: 80px;
-
-  text-align: center;
-
-  flex-shrink: 0;
-}
-
-.hour-card span {
-  display: block;
-
-  font-size: 2rem;
-
-  margin: 0.5rem 0;
-}
-
-.forecast-list {
-  display: flex;
-
   flex-direction: column;
-
-  gap: 0.75rem;
 }
 
 .forecast-row {
   display: flex;
 
   justify-content: space-between;
-
   align-items: center;
 
-  padding: 0.75rem 0;
+  padding: 1rem 0;
 }
 
 .forecast-row:not(:last-child) {
@@ -197,28 +182,14 @@ body {
     rgba(255, 255, 255, 0.15);
 }
 
-.weather-card,
-.hour-card,
-.forecast-row {
-  transition:
-    transform 0.25s ease,
-    background 0.25s ease;
+.forecast-day {
+  font-weight: 600;
 }
 
-.weather-card:hover {
-  transform: translateY(-3px);
+.forecast-icon {
+  font-size: 1.5rem;
 }
 
-@media (max-width: 600px) {
-  body {
-    padding: 1rem;
-  }
-
-  #city-name {
-    font-size: 2rem;
-  }
-
-  .weather-icon {
-    font-size: 5rem;
-  }
+.forecast-temp {
+  opacity: 0.9;
 }
