@@ -1,4 +1,3 @@
-const userInput = document.querySelector("#search-form");
 const weatherCodes = {
   0: { text: "Clear Sky", icon: "☀️" },
 
@@ -49,8 +48,6 @@ const weatherCodes = {
   },
 };
 
-// °C
-
 async function coordinates(location) {
   const response = await fetch(
     `https://geocoding-api.open-meteo.com/v1/search?name=${location}&count=1`,
@@ -73,3 +70,54 @@ async function getUserWeatherData(location) {
   const { current, daily } = await weatherData(longitude, latitude);
   return { current, daily };
 }
+
+function capitalizeFirstLetter(str) {
+  if (!str) return "";
+  return str.charAt(0).toUpperCase() + str.slice(1);
+}
+
+function displayWeatherData() {
+  const formSubmit = document.querySelector("#search-form");
+  formSubmit.addEventListener("submit", async (e) => {
+    e.preventDefault();
+
+    try {
+      const userInput = document.querySelector("#city-input").value;
+      const header = document.querySelector("#city-name");
+
+      const data = await getUserWeatherData(userInput);
+
+      const currentData = data.current;
+      const forecastData = data.daily;
+
+      const weatherIconCondition = weatherCodes[currentData.weather_code];
+
+      const weatherIcon = document.querySelector("#weather-icon");
+      const currentTemp = document.querySelector("#current-temp");
+      const weatherCondition = document.querySelector("#weather-condition");
+      const highLow = document.querySelector("#high-low");
+      const humidity = document.querySelector("#humidity");
+      const windSpeed = document.querySelector("#wind-speed");
+
+      header.textContent = capitalizeFirstLetter(userInput);
+
+      weatherIcon.textContent = weatherIconCondition.icon;
+
+      currentTemp.textContent = `${currentData.temperature_2m}°C`;
+
+      weatherCondition.textContent = weatherIconCondition.text;
+
+      highLow.textContent = `H: ${forecastData.temperature_2m_max[0]}° L: ${forecastData.temperature_2m_min[0]}°`;
+
+      humidity.textContent = `${currentData.relative_humidity_2m}%`;
+
+      windSpeed.textContent = `${currentData.wind_speed_10m} km/h`;
+
+      // Update forecast
+    } catch (error) {
+      console.error(error);
+    }
+  });
+}
+
+export { coordinates, weatherData, getUserWeatherData, displayWeatherData };
