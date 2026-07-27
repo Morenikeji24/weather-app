@@ -4,6 +4,8 @@ import {
   coordinates,
   weatherData,
   getUserWeatherData,
+  displayCurrentDate,
 } from "./script.js";
 
+displayCurrentDate();
 displayWeatherData();

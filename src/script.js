@@ -146,4 +146,24 @@ function displayWeatherData() {
   });
 }
 
-export { coordinates, weatherData, getUserWeatherData, displayWeatherData };
+function displayCurrentDate() {
+  const dateElement = document.querySelector("#current-date");
+
+  const today = new Date();
+
+  const formattedDate = today.toLocaleDateString("en-US", {
+    weekday: "long",
+    month: "long",
+    day: "numeric",
+  });
+
+  dateElement.textContent = formattedDate;
+}
+
+export {
+  coordinates,
+  weatherData,
+  getUserWeatherData,
+  displayWeatherData,
+  displayCurrentDate,
+};
