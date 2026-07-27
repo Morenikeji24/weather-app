@@ -1,4 +1,55 @@
 const userInput = document.querySelector("#search-form");
+const weatherCodes = {
+  0: { text: "Clear Sky", icon: "☀️" },
+
+  1: { text: "Mainly Clear", icon: "🌤️" },
+  2: { text: "Partly Cloudy", icon: "⛅" },
+  3: { text: "Overcast", icon: "☁️" },
+
+  45: { text: "Fog", icon: "🌫️" },
+  48: { text: "Rime Fog", icon: "🌫️" },
+
+  51: { text: "Light Drizzle", icon: "🌦️" },
+  53: { text: "Moderate Drizzle", icon: "🌦️" },
+  55: { text: "Dense Drizzle", icon: "🌧️" },
+
+  56: { text: "Freezing Drizzle", icon: "🌨️" },
+  57: { text: "Heavy Freezing Drizzle", icon: "🌨️" },
+
+  61: { text: "Slight Rain", icon: "🌦️" },
+  63: { text: "Moderate Rain", icon: "🌧️" },
+  65: { text: "Heavy Rain", icon: "🌧️" },
+
+  66: { text: "Light Freezing Rain", icon: "🌨️" },
+  67: { text: "Heavy Freezing Rain", icon: "🌨️" },
+
+  71: { text: "Slight Snow Fall", icon: "❄️" },
+  73: { text: "Moderate Snow Fall", icon: "🌨️" },
+  75: { text: "Heavy Snow Fall", icon: "☃️" },
+
+  77: { text: "Snow Grains", icon: "❄️" },
+
+  80: { text: "Slight Rain Showers", icon: "🌦️" },
+  81: { text: "Moderate Rain Showers", icon: "🌧️" },
+  82: { text: "Violent Rain Showers", icon: "⛈️" },
+
+  85: { text: "Slight Snow Showers", icon: "🌨️" },
+  86: { text: "Heavy Snow Showers", icon: "❄️" },
+
+  95: { text: "Thunderstorm", icon: "⛈️" },
+
+  96: {
+    text: "Thunderstorm with Hail",
+    icon: "⛈️",
+  },
+
+  99: {
+    text: "Heavy Thunderstorm with Hail",
+    icon: "⛈️",
+  },
+};
+
+// °C
 
 async function coordinates(location) {
   const response = await fetch(
@@ -6,4 +57,14 @@ async function coordinates(location) {
   );
   const data = await response.json();
   const { longitude, latitude } = data.results[0];
+  return { longitude, latitude };
+}
+
+async function weatherData(longitude, latitude) {
+  const response = await fetch(
+    `https://api.open-meteo.com/v1/forecast?latitude=${latitude}&longitude=${longitude}&daily=weather_code,temperature_2m_max,temperature_2m_min&current=temperature_2m,weather_code,apparent_temperature,wind_speed_10m,relative_humidity_2m&timezone=auto`,
+  );
+  const data = await response.json();
+  const { current, daily } = data;
+  return { current, daily };
 }
