@@ -78,6 +78,7 @@ function capitalizeFirstLetter(str) {
 
 function displayWeatherData() {
   const formSubmit = document.querySelector("#search-form");
+  const forecastContainer = document.querySelector("#forecast-container");
   formSubmit.addEventListener("submit", async (e) => {
     e.preventDefault();
 
@@ -114,6 +115,31 @@ function displayWeatherData() {
       windSpeed.textContent = `${currentData.wind_speed_10m} km/h`;
 
       // Update forecast
+
+      forecastContainer.innerHTML = "";
+
+      forecastData.time.forEach((day, index) => {
+        const formattedDate = new Date(day).toLocaleDateString("en-US", {
+          weekday: "short",
+        });
+
+        const weather = weatherCodes[forecastData.weather_code[index]];
+
+        const card = document.createElement("div");
+        card.classList.add("forecast-card");
+
+        card.innerHTML = `
+    <h3>${formattedDate}</h3>
+    <div class="forecast-icon">${weather.icon}</div>
+    <p>${weather.text}</p>
+    <p class="temps">
+      ${forecastData.temperature_2m_max[index]}° /
+      ${forecastData.temperature_2m_min[index]}°
+    </p>
+  `;
+
+        forecastContainer.appendChild(card);
+      });
     } catch (error) {
       console.error(error);
     }
